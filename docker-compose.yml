@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  svm-server:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./models:/app/models  # Persist the trained model
+    working_dir: /app
+    restart: unless-stopped
